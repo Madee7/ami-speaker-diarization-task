@@ -81,15 +81,45 @@ unclassified if either neighboring interval contains overlap.
 
 ## 4. Installation and Running the Project
 
-### Install dependencies and sign in
+### Quick start with CPU (Windows PowerShell)
 
-From the project root, run the PowerShell commands below with uv installed. Accept the Community-1 access conditions on Hugging Face before signing in through your browser or with a read token. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) · [Request Community-1 access](https://huggingface.co/pyannote/speaker-diarization-community-1)
+Install [Git](https://git-scm.com/downloads) and [64-bit Python 3.12](https://www.python.org/downloads/), then run:
 
 ```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .venv/Scripts/python.exe --extra-index-url https://download.pytorch.org/whl/cu126 --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match -r requirements.txt
-.\.venv\Scripts\python.exe -m huggingface_hub.cli.hf auth login
+git clone https://github.com/Madee7/ami-speaker-diarization-task.git
+cd ami-speaker-diarization-task
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+If `py` is unavailable on Windows, use `python -m venv .venv` after checking that `python --version` reports 3.12. On Linux x86-64, use `python3.12 -m venv .venv` and `.venv/bin/python` in place of `.\.venv\Scripts\python.exe`.
+
+### Sign in and run on your own WAV
+
+1. Sign in to Hugging Face and accept the access terms on the [Community-1 model page](https://huggingface.co/pyannote/speaker-diarization-community-1).
+2. Create a [Hugging Face read token](https://huggingface.co/settings/tokens) and paste it when prompted. Then set `$wav` to the path of your recording and run diarization. The first run downloads the model.
+
+```powershell
+.\.venv\Scripts\python.exe -m huggingface_hub.cli.hf auth login
+$wav = "C:\path\to\meeting.wav"
+.\.venv\Scripts\python.exe -m src.diarization "$wav" --device cpu
+```
+
+For `meeting.wav`, the outputs are `outputs/meeting.predicted.rttm` and `outputs/meeting.timeline.json`. Use `--output-dir` to write them elsewhere. If the filename contains spaces, pass a short ID such as `--meeting-id meeting` for the output names. The CLI reads WAVs with SoundFile and can proceed if pyannote warns that its optional TorchCodec/FFmpeg decoder failed to load.
+
+To also score a recording and generate a comparison plot, supply a matching RTTM with `--reference` and use `--plot-duration 60` for a recording that is at least 60 s long. If the RTTM recording ID differs from the WAV stem (after removing `.Mix-Headset`), provide it with `--meeting-id`.
+
+### Optional NVIDIA CUDA 12.6 setup
+
+Use a separate environment with a CUDA 12.6-compatible NVIDIA driver. Both options use PyTorch and TorchAudio 2.8.0 and pyannote.audio 4.0.3. The CPU and CUDA requirements select the matching wheel pair. [PyTorch wheel instructions](https://pytorch.org/get-started/previous-versions/#v280)
+
+```powershell
+py -3.12 -m venv .venv-cuda
+.\.venv-cuda\Scripts\python.exe -m pip install -r requirements-cu126.txt
+.\.venv-cuda\Scripts\python.exe -c "import torch, torchaudio; print(torch.__version__, torchaudio.__version__, torch.cuda.is_available())"
+```
+
+When the last value is `True`, use `.\.venv-cuda\Scripts\python.exe` in the sign-in and run commands above, and replace `--device cpu` with `--device cuda`. On Linux, the CUDA interpreter path is `.venv-cuda/bin/python`.
 
 ### Download the dataset
 
@@ -115,17 +145,6 @@ foreach ($id in @('EN2002a', 'TS3003a')) {
 .\.venv\Scripts\python.exe -m src.diarization data/EN2002a.Mix-Headset.wav --reference data/EN2002a.rttm --plot-start 30
 .\.venv\Scripts\python.exe -m src.diarization data/TS3003a.Mix-Headset.wav --reference data/TS3003a.rttm --start 795 --end 885
 ```
-
-### Run on another audio file
-
-Replace the example paths. Supply a matching RTTM with `--reference` to generate scores and a comparison plot.
-
-```powershell
-.\.venv\Scripts\python.exe -m src.diarization "path/to/audio.wav"
-.\.venv\Scripts\python.exe -m src.diarization "path/to/audio.wav" --reference "path/to/audio.rttm" --plot-duration 60
-```
-
-Evaluation requires at least 60 s of analyzed audio for the plot. Use `--meeting-id` if the RTTM recording ID differs from the WAV filename without its extension or `.Mix-Headset` suffix. The pipeline uses CUDA when available and falls back to the CPU. Use `--device cpu` to select the CPU.
 
 ## 5. Generated Outputs
 
@@ -346,7 +365,7 @@ I tested on Windows 11 with Python 3.12.16, an Intel Core i5-10300H, and a GeFor
 src/              pipeline, timeline, evaluation, and plotting code
 outputs/          RTTM, JSON, and PNG files for both runs
 tests/            lightweight evaluation regression test
-requirements.txt  pinned dependencies
+requirements*.txt  CPU, CUDA 12.6, and shared dependencies
 .gitignore        local data, environments, and other exclusions
 README.md         project write-up and run instructions
 ```

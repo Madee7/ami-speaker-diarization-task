@@ -1,4 +1,5 @@
 /.venv/
+/.venv-cuda/
 /.python/
 /.uv-cache/
 /.tools/
