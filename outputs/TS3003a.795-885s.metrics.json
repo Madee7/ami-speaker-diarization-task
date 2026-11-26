@@ -1,0 +1,42 @@
+{
+  "der": {
+    "rate": 0.453289,
+    "collar_seconds": 0.0,
+    "overlap_scored": true,
+    "component_rates": {"missed_speech": 0.33888, "false_alarm": 0.061933, "speaker_confusion": 0.052476}
+  },
+  "overlap": {"precision": 0.893939, "recall": 0.273148, "f1": 0.41844},
+  "speech_activity": {"precision": 0.914924, "recall": 0.6917, "f1": 0.787804},
+  "conversation": {
+    "reference": {
+      "speakers": {
+        "MTD009PM": {"speaking_seconds": 11.86, "speaking_share_pct": 39.546516, "turn_count": 5, "mean_turn_seconds": 2.372, "median_turn_seconds": 1.61},
+        "MTD012ME": {"speaking_seconds": 18.13, "speaking_share_pct": 60.453484, "turn_count": 12, "mean_turn_seconds": 1.510833, "median_turn_seconds": 0.745}
+      },
+      "overlap_seconds": 2.16,
+      "overlap_event_count": 4,
+      "overlap_pct_of_speech": 7.761409,
+      "silence_seconds": 62.17,
+      "pauses": {"count": 12, "mean_seconds": 5.141667, "median_seconds": 3.15, "max_seconds": 17.02},
+      "pauses_by_type": {
+        "intra_speaker": {"count": 6, "mean_seconds": 4.535, "median_seconds": 3.15, "max_seconds": 9.05},
+        "inter_speaker": {"count": 5, "mean_seconds": 5.246, "median_seconds": 1.79, "max_seconds": 17.02}
+      }
+    },
+    "prediction": {
+      "speakers": {
+        "SPEAKER_00": {"speaking_seconds": 7.981, "speaking_share_pct": 36.807637, "turn_count": 8, "mean_turn_seconds": 0.997625, "median_turn_seconds": 0.506},
+        "SPEAKER_01": {"speaking_seconds": 13.702, "speaking_share_pct": 63.192363, "turn_count": 11, "mean_turn_seconds": 1.245636, "median_turn_seconds": 0.439}
+      },
+      "overlap_seconds": 0.658,
+      "overlap_event_count": 3,
+      "overlap_pct_of_speech": 3.129608,
+      "silence_seconds": 68.975,
+      "pauses": {"count": 13, "mean_seconds": 5.280462, "median_seconds": 4.269, "max_seconds": 17.483},
+      "pauses_by_type": {
+        "intra_speaker": {"count": 5, "mean_seconds": 4.617, "median_seconds": 4.269, "max_seconds": 9.079},
+        "inter_speaker": {"count": 7, "mean_seconds": 5.084429, "median_seconds": 1.806, "max_seconds": 17.483}
+      }
+    }
+  }
+}

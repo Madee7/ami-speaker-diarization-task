@@ -1,0 +1,46 @@
+{
+  "der": {
+    "rate": 0.219032,
+    "collar_seconds": 0.0,
+    "overlap_scored": true,
+    "component_rates": {"missed_speech": 0.13387, "false_alarm": 0.028537, "speaker_confusion": 0.056624}
+  },
+  "overlap": {"precision": 0.888288, "recall": 0.679799, "f1": 0.770183},
+  "speech_activity": {"precision": 0.985134, "recall": 0.97012, "f1": 0.977569},
+  "conversation": {
+    "reference": {
+      "speakers": {
+        "FEO070": {"speaking_seconds": 526.95, "speaking_share_pct": 20.825923, "turn_count": 193, "mean_turn_seconds": 2.730311, "median_turn_seconds": 0.77},
+        "FEO072": {"speaking_seconds": 879.57, "speaking_share_pct": 34.76204, "turn_count": 199, "mean_turn_seconds": 4.41995, "median_turn_seconds": 2.28},
+        "MEE071": {"speaking_seconds": 511.07, "speaking_share_pct": 20.19832, "turn_count": 150, "mean_turn_seconds": 3.407133, "median_turn_seconds": 1.785},
+        "MEE073": {"speaking_seconds": 612.67, "speaking_share_pct": 24.213717, "turn_count": 204, "mean_turn_seconds": 3.003284, "median_turn_seconds": 1.24}
+      },
+      "overlap_seconds": 519.58,
+      "overlap_event_count": 377,
+      "overlap_pct_of_speech": 27.419917,
+      "silence_seconds": 247.809375,
+      "pauses": {"count": 173, "mean_seconds": 1.389592, "median_seconds": 1.1, "max_seconds": 7.22},
+      "pauses_by_type": {
+        "intra_speaker": {"count": 41, "mean_seconds": 1.957073, "median_seconds": 1.76, "max_seconds": 7.22},
+        "inter_speaker": {"count": 130, "mean_seconds": 1.226538, "median_seconds": 0.94, "max_seconds": 6.45}
+      }
+    },
+    "prediction": {
+      "speakers": {
+        "SPEAKER_00": {"speaking_seconds": 423.95, "speaking_share_pct": 18.727775, "turn_count": 219, "mean_turn_seconds": 1.935845, "median_turn_seconds": 0.304},
+        "SPEAKER_01": {"speaking_seconds": 460.506, "speaking_share_pct": 20.342617, "turn_count": 235, "mean_turn_seconds": 1.9596, "median_turn_seconds": 0.388},
+        "SPEAKER_02": {"speaking_seconds": 912.49, "speaking_share_pct": 40.30878, "turn_count": 325, "mean_turn_seconds": 2.807662, "median_turn_seconds": 0.709},
+        "SPEAKER_03": {"speaking_seconds": 466.804, "speaking_share_pct": 20.620828, "turn_count": 221, "mean_turn_seconds": 2.112235, "median_turn_seconds": 0.573}
+      },
+      "overlap_seconds": 397.705,
+      "overlap_event_count": 343,
+      "overlap_pct_of_speech": 21.312723,
+      "silence_seconds": 276.664375,
+      "pauses": {"count": 192, "mean_seconds": 1.380432, "median_seconds": 1.021, "max_seconds": 6.717},
+      "pauses_by_type": {
+        "intra_speaker": {"count": 82, "mean_seconds": 1.5215, "median_seconds": 1.2735, "max_seconds": 5.636},
+        "inter_speaker": {"count": 110, "mean_seconds": 1.275273, "median_seconds": 0.895, "max_seconds": 6.717}
+      }
+    }
+  }
+}
